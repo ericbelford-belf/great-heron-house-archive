@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mill Cove aerial photographs · 51 Great Heron</title>
+<link rel="stylesheet" href="atlas.css">
+<script defer src="outline.js"></script>
+<script defer src="atlas.js"></script>
+</head>
+<body>
+<main aria-label="Mill Cove aerial photograph comparison">
+  <div class="controls">
+    <fieldset class="epochs"><legend>Flight period</legend>
+      <label><input type="radio" name="flight" value="early"><span>2003–05</span></label>
+      <label><input type="radio" name="flight" value="nine"><span>2009</span></label>
+      <label><input type="radio" name="flight" value="eighteen"><span>2018</span></label>
+      <label><input type="radio" name="flight" value="latest" checked><span>2022</span></label>
+    </fieldset>
+    <div class="layers">
+      <label><input id="boundary" type="checkbox" checked> Parcel outline</label>
+      <label><input id="compare" type="checkbox"> Compare with 2003–05</label>
+    </div>
+  </div>
+  <div class="map" id="map">
+    <div class="plot" id="plot">
+      <img class="air" id="aerial" src="summer-2022.jpg" alt="July 2022 aerial view of the wooded shoreline of Mill Cove and the surrounding roads and residences.">
+      <img class="air" id="earlier" src="spring-2003-2005.jpg" alt="" hidden>
+      <canvas id="outline" aria-label="Approximate 2011 parcel outline for Lot 3"></canvas>
+      <span class="north" title="North is up" aria-label="North is up">N</span>
+      <div class="ruler" aria-label="Approximate scale, fifty metres"><span>50 m</span></div>
+      <div class="divider" id="divider" hidden></div>
+      <span class="tag earlier" id="early-tag" hidden>2003–05</span>
+      <span class="tag recent" id="late-tag" hidden>2022</span>
+    </div>
+  </div>
+  <div class="swipe" id="swipe" hidden><label for="position">Comparison divider</label><input id="position" type="range" min="0" max="100" value="50" aria-label="Comparison divider, percentage showing 2003–05"></div>
+  <div class="notes"><p id="caption" aria-live="polite"></p>
+  <p>The outline shows the state’s approximate 2011 geometry for Lot 3. Coastline appearance varies with the tide, season and flight conditions.</p>
+  <p><a id="flight-link" href="https://gis.maine.gov/image/rest/services/Coastal/orthoCoastalCascoBay2022/ImageServer" target="_blank" rel="noopener">Imagery source</a> <span aria-hidden="true">·</span>
+  <a href="https://gis.maine.gov/mapservices/rest/services/dep/MaineDEP_Parcels_NDW_NWI_NHD/MapServer/0/query?objectIds=95423&amp;outFields=TOWN,MAP_BK_LOT,FMUPDAT&amp;outSR=4326&amp;returnGeometry=true&amp;f=geojson" target="_blank" rel="noopener">Parcel geometry</a></p></div>
+</main>
+</body></html>
